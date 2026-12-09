@@ -26,6 +26,32 @@ builder.Services.AddSwaggerGen(opciones =>
         Version = "v1",
         Description = "API para la gestión de activos tecnológicos - Aduana Nacional La Paz"
     });
+
+    // Declarar el esquema de seguridad JWT para que aparezca el botón Authorize
+    opciones.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Name        = "Authorization",
+        Type        = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme      = "Bearer",
+        BearerFormat = "JWT",
+        In          = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        Description = "Ingresa el token JWT. Ejemplo: eyJhbGci..."
+    });
+
+    opciones.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    {
+        {
+            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            {
+                Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                {
+                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                    Id   = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
 });
 
 // ─────────────────────────────────────────────
