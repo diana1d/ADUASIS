@@ -17,7 +17,7 @@ public class ConfiguracionTipoActivo : IEntityTypeConfiguration<TipoActivo>
         constructor.Property(t => t.Activo).HasColumnName("activo").HasDefaultValue(true).IsRequired();
         constructor.Property(t => t.CreadoEn).HasColumnName("creado_en").HasDefaultValueSql("NOW()").IsRequired();
 
-        constructor.HasIndex(t => t.Nombre).IsUnique().HasDatabaseName("idx_tipos_activo_nombre");
+        constructor.HasIndex(t => t.Nombre).IsUnique().HasDatabaseName("idx_tipos_activo_nombre").HasFilter("activo");
 
         // Seed inicial
         constructor.HasData(

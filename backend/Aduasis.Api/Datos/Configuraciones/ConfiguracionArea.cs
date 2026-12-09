@@ -19,7 +19,9 @@ public class ConfiguracionArea : IEntityTypeConfiguration<Area>
         constructor.Property(a => a.CreadoEn).HasColumnName("creado_en").HasDefaultValueSql("NOW()").IsRequired();
 
         constructor.HasIndex(a => new { a.PisoId, a.Nombre })
-            .HasDatabaseName("idx_areas_piso_nombre");
+            .IsUnique()
+            .HasDatabaseName("idx_areas_piso_nombre")
+            .HasFilter("activo");
 
         constructor.HasOne(a => a.Piso)
             .WithMany(p => p.Areas)

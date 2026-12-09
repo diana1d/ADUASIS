@@ -20,7 +20,8 @@ public class ConfiguracionModeloActivo : IEntityTypeConfiguration<ModeloActivo>
         // Un modelo es único dentro de una marca
         constructor.HasIndex(m => new { m.MarcaId, m.Nombre })
             .IsUnique()
-            .HasDatabaseName("idx_modelos_activo_marca_nombre");
+            .HasDatabaseName("idx_modelos_activo_marca_nombre")
+            .HasFilter("activo");
 
         constructor.HasOne(m => m.Marca)
             .WithMany(ma => ma.Modelos)

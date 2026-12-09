@@ -20,7 +20,8 @@ public class ConfiguracionPiso : IEntityTypeConfiguration<Piso>
 
         constructor.HasIndex(p => new { p.EdificioId, p.Nombre })
             .IsUnique()
-            .HasDatabaseName("idx_pisos_edificio_nombre");
+            .HasDatabaseName("idx_pisos_edificio_nombre")
+            .HasFilter("activo");
 
         constructor.HasOne(p => p.Edificio)
             .WithMany(e => e.Pisos)

@@ -32,7 +32,8 @@ public class ConfiguracionModulo : IEntityTypeConfiguration<Modulo>
             new Modulo { Id = 6, Codigo = "visualizacion3d", Nombre = "Visualización 3D", Icono = "bi-box",               Ruta = "/visualizacion",   Orden = 6,  Activo = true },
             new Modulo { Id = 7, Codigo = "reportes",        Nombre = "Reportes",         Icono = "bi-bar-chart",         Ruta = "/reportes",        Orden = 7,  Activo = true },
             new Modulo { Id = 8, Codigo = "usuarios",        Nombre = "Usuarios",         Icono = "bi-people",            Ruta = "/usuarios",        Orden = 8,  Activo = true },
-            new Modulo { Id = 9, Codigo = "configuracion",   Nombre = "Configuración",    Icono = "bi-gear",              Ruta = "/configuracion",   Orden = 9,  Activo = true }
+            new Modulo { Id = 9, Codigo = "configuracion",   Nombre = "Configuración",    Icono = "bi-gear",              Ruta = "/configuracion",   Orden = 9,  Activo = true },
+            new Modulo { Id = 10, Codigo = "catalogos",       Nombre = "Catálogos",        Icono = "bi-journal-bookmark",  Ruta = "/catalogos",       Orden = 10, Activo = true }
         );
     }
 }

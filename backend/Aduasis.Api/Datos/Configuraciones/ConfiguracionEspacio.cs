@@ -19,7 +19,9 @@ public class ConfiguracionEspacio : IEntityTypeConfiguration<Espacio>
         constructor.Property(e => e.CreadoEn).HasColumnName("creado_en").HasDefaultValueSql("NOW()").IsRequired();
 
         constructor.HasIndex(e => new { e.PisoId, e.Nombre })
-            .HasDatabaseName("idx_espacios_piso_nombre");
+            .IsUnique()
+            .HasDatabaseName("idx_espacios_piso_nombre")
+            .HasFilter("activo");
 
         constructor.HasOne(e => e.Piso)
             .WithMany(p => p.Espacios)

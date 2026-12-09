@@ -16,7 +16,7 @@ public class ConfiguracionMarca : IEntityTypeConfiguration<Marca>
         constructor.Property(m => m.Activo).HasColumnName("activo").HasDefaultValue(true).IsRequired();
         constructor.Property(m => m.CreadoEn).HasColumnName("creado_en").HasDefaultValueSql("NOW()").IsRequired();
 
-        constructor.HasIndex(m => m.Nombre).IsUnique().HasDatabaseName("idx_marcas_nombre");
+        constructor.HasIndex(m => m.Nombre).IsUnique().HasDatabaseName("idx_marcas_nombre").HasFilter("activo");
 
         // Seed de marcas comunes en la institución
         constructor.HasData(

@@ -7,7 +7,7 @@ namespace Aduasis.Api.Datos.Configuraciones;
 /// <summary>
 /// Roles:    1=Administrador  2=Funcionario  3=Pasante
 /// Módulos:  1=Panel  2=Activos  3=Ubicaciones  4=Mantenimientos
-///           5=Tickets  6=Visualización3D  7=Reportes  8=Usuarios  9=Configuración
+///           5=Tickets  6=Visualización3D  7=Reportes  8=Usuarios  9=Configuración  10=Catálogos
 /// </summary>
 public class ConfiguracionPermisoRol : IEntityTypeConfiguration<PermisoRol>
 {
@@ -47,6 +47,7 @@ public class ConfiguracionPermisoRol : IEntityTypeConfiguration<PermisoRol>
             new PermisoRol { Id =  7, RolId = 1, ModuloId = 7, PuedeVer = true, PuedeCrear = true, PuedeEditar = true, PuedeEliminar = true },
             new PermisoRol { Id =  8, RolId = 1, ModuloId = 8, PuedeVer = true, PuedeCrear = true, PuedeEditar = true, PuedeEliminar = true },
             new PermisoRol { Id =  9, RolId = 1, ModuloId = 9, PuedeVer = true, PuedeCrear = true, PuedeEditar = true, PuedeEliminar = true },
+            new PermisoRol { Id = 21, RolId = 1, ModuloId = 10, PuedeVer = true, PuedeCrear = true, PuedeEditar = true, PuedeEliminar = true },
 
             // ─────────────────────────────────────────────────────────
             // ROL 3 — PASANTE (técnico de soporte): acceso técnico

@@ -186,7 +186,9 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.HasKey("Id");
 
                     b.HasIndex("PisoId", "Nombre")
-                        .HasDatabaseName("idx_areas_piso_nombre");
+                        .IsUnique()
+                        .HasDatabaseName("idx_areas_piso_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("areas", (string)null);
                 });
@@ -288,7 +290,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_edificios_nombre");
+                        .HasDatabaseName("idx_edificios_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("edificios", (string)null);
 
@@ -342,7 +345,9 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.HasKey("Id");
 
                     b.HasIndex("PisoId", "Nombre")
-                        .HasDatabaseName("idx_espacios_piso_nombre");
+                        .IsUnique()
+                        .HasDatabaseName("idx_espacios_piso_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("espacios", (string)null);
                 });
@@ -383,7 +388,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_estados_activo_nombre");
+                        .HasDatabaseName("idx_estados_activo_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("estados_activo", (string)null);
 
@@ -529,7 +535,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_marcas_nombre");
+                        .HasDatabaseName("idx_marcas_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("marcas", (string)null);
 
@@ -655,7 +662,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("MarcaId", "Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_modelos_activo_marca_nombre");
+                        .HasDatabaseName("idx_modelos_activo_marca_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("modelos_activo", (string)null);
 
@@ -855,6 +863,16 @@ namespace Aduasis.Api.Datos.Migraciones
                             Nombre = "Configuración",
                             Orden = 9,
                             Ruta = "/configuracion"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Activo = true,
+                            Codigo = "catalogos",
+                            Icono = "bi-journal-bookmark",
+                            Nombre = "Catálogos",
+                            Orden = 10,
+                            Ruta = "/catalogos"
                         });
                 });
 
@@ -993,6 +1011,16 @@ namespace Aduasis.Api.Datos.Migraciones
                         {
                             Id = 9,
                             ModuloId = 9,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ModuloId = 10,
                             PuedeCrear = true,
                             PuedeEditar = true,
                             PuedeEliminar = true,
@@ -1152,7 +1180,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("EdificioId", "Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_pisos_edificio_nombre");
+                        .HasDatabaseName("idx_pisos_edificio_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("pisos", (string)null);
 
@@ -1289,7 +1318,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
                     b.HasIndex("Nombre")
                         .IsUnique()
-                        .HasDatabaseName("idx_tipos_activo_nombre");
+                        .HasDatabaseName("idx_tipos_activo_nombre")
+                        .HasFilter("activo");
 
                     b.ToTable("tipos_activo", (string)null);
 

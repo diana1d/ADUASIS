@@ -15,8 +15,12 @@ public class RepositorioCatalogos : IRepositorioCatalogos
     }
 
     // ── Tipos de activo ──────────────────────────────
-    public async Task<IEnumerable<TipoActivo>> ObtenerTiposActivoAsync() =>
-        await _contexto.TiposActivo.Where(t => t.Activo).OrderBy(t => t.Nombre).AsNoTracking().ToListAsync();
+    public async Task<IEnumerable<TipoActivo>> ObtenerTiposActivoAsync(bool soloActivos = true)
+    {
+        var q = _contexto.TiposActivo.AsNoTracking();
+        if (soloActivos) q = q.Where(t => t.Activo);
+        return await q.OrderBy(t => t.Nombre).ToListAsync();
+    }
 
     public async Task<TipoActivo?> ObtenerTipoActivoPorIdAsync(int id) =>
         await _contexto.TiposActivo.FindAsync(id);
@@ -34,9 +38,22 @@ public class RepositorioCatalogos : IRepositorioCatalogos
         await _contexto.SaveChangesAsync();
     }
 
+    public async Task<bool> EliminarTipoActivoAsync(int id)
+    {
+        var item = await _contexto.TiposActivo.FindAsync(id);
+        if (item == null) return false;
+        item.Activo = false;
+        await _contexto.SaveChangesAsync();
+        return true;
+    }
+
     // ── Marcas ───────────────────────────────────────
-    public async Task<IEnumerable<Marca>> ObtenerMarcasAsync() =>
-        await _contexto.Marcas.Where(m => m.Activo).OrderBy(m => m.Nombre).AsNoTracking().ToListAsync();
+    public async Task<IEnumerable<Marca>> ObtenerMarcasAsync(bool soloActivos = true)
+    {
+        var q = _contexto.Marcas.AsNoTracking();
+        if (soloActivos) q = q.Where(m => m.Activo);
+        return await q.OrderBy(m => m.Nombre).ToListAsync();
+    }
 
     public async Task<Marca?> ObtenerMarcaPorIdAsync(int id) =>
         await _contexto.Marcas.FindAsync(id);
@@ -54,18 +71,22 @@ public class RepositorioCatalogos : IRepositorioCatalogos
         await _contexto.SaveChangesAsync();
     }
 
-    // ── Modelos ──────────────────────────────────────
-    public async Task<IEnumerable<ModeloActivo>> ObtenerModelosAsync(int? marcaId = null)
+    public async Task<bool> EliminarMarcaAsync(int id)
     {
-        var consulta = _contexto.ModelosActivo
-            .Include(m => m.Marca)
-            .Where(m => m.Activo)
-            .AsNoTracking();
+        var item = await _contexto.Marcas.FindAsync(id);
+        if (item == null) return false;
+        item.Activo = false;
+        await _contexto.SaveChangesAsync();
+        return true;
+    }
 
-        if (marcaId.HasValue)
-            consulta = consulta.Where(m => m.MarcaId == marcaId.Value);
-
-        return await consulta.OrderBy(m => m.Nombre).ToListAsync();
+    // ── Modelos ──────────────────────────────────────
+    public async Task<IEnumerable<ModeloActivo>> ObtenerModelosAsync(int? marcaId = null, bool soloActivos = true)
+    {
+        var q = _contexto.ModelosActivo.Include(m => m.Marca).AsNoTracking();
+        if (soloActivos) q = q.Where(m => m.Activo);
+        if (marcaId.HasValue) q = q.Where(m => m.MarcaId == marcaId.Value);
+        return await q.OrderBy(m => m.Nombre).ToListAsync();
     }
 
     public async Task<ModeloActivo?> ObtenerModeloPorIdAsync(int id) =>
@@ -84,9 +105,22 @@ public class RepositorioCatalogos : IRepositorioCatalogos
         await _contexto.SaveChangesAsync();
     }
 
+    public async Task<bool> EliminarModeloAsync(int id)
+    {
+        var item = await _contexto.ModelosActivo.FindAsync(id);
+        if (item == null) return false;
+        item.Activo = false;
+        await _contexto.SaveChangesAsync();
+        return true;
+    }
+
     // ── Estados de activo ────────────────────────────
-    public async Task<IEnumerable<EstadoActivo>> ObtenerEstadosActivoAsync() =>
-        await _contexto.EstadosActivo.Where(e => e.Activo).OrderBy(e => e.Nombre).AsNoTracking().ToListAsync();
+    public async Task<IEnumerable<EstadoActivo>> ObtenerEstadosActivoAsync(bool soloActivos = true)
+    {
+        var q = _contexto.EstadosActivo.AsNoTracking();
+        if (soloActivos) q = q.Where(e => e.Activo);
+        return await q.OrderBy(e => e.Nombre).ToListAsync();
+    }
 
     public async Task<EstadoActivo?> ObtenerEstadoActivoPorIdAsync(int id) =>
         await _contexto.EstadosActivo.FindAsync(id);
@@ -102,5 +136,14 @@ public class RepositorioCatalogos : IRepositorioCatalogos
     {
         _contexto.EstadosActivo.Update(estado);
         await _contexto.SaveChangesAsync();
+    }
+
+    public async Task<bool> EliminarEstadoActivoAsync(int id)
+    {
+        var item = await _contexto.EstadosActivo.FindAsync(id);
+        if (item == null) return false;
+        item.Activo = false;
+        await _contexto.SaveChangesAsync();
+        return true;
     }
 }
