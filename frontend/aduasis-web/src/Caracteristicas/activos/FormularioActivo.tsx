@@ -31,6 +31,7 @@ export default function FormularioActivo({ activoExistente }: PropsFormularioAct
   const [estadoActivoId, setEstadoActivoId] = useState<number>(activoExistente?.estadoActivoId ?? 0);
   const [areaId, setAreaId] = useState<number | undefined>(activoExistente?.areaId);
   const [espacioId, setEspacioId] = useState<number | undefined>(activoExistente?.espacioId);
+  const [usuarioAsignadoId, setUsuarioAsignadoId] = useState<number | undefined>(activoExistente?.usuarioAsignadoId);
   const [direccionIp, setDireccionIp] = useState(activoExistente?.direccionIp ?? '');
   const [fechaAdquisicion, setFechaAdquisicion] = useState(
     activoExistente?.fechaAdquisicion?.substring(0, 10) ?? ''
@@ -46,7 +47,7 @@ export default function FormularioActivo({ activoExistente }: PropsFormularioAct
     setModeloActivoId(undefined);
   };
 
-  const { tiposActivo, marcas, modelos, estados, areas, espacios, cargando } =
+  const { tiposActivo, marcas, modelos, estados, areas, espacios, usuarios, cargando } =
     usarCatalogos(marcaId || undefined);
 
   const manejarEnvio = async (e: FormEvent) => {
@@ -73,6 +74,7 @@ export default function FormularioActivo({ activoExistente }: PropsFormularioAct
       estadoActivoId,
       areaId: areaId || undefined,
       espacioId: espacioId || undefined,
+      usuarioAsignadoId: usuarioAsignadoId || undefined,
       direccionIp: direccionIp.trim() || undefined,
       fechaAdquisicion: fechaAdquisicion || undefined,
       observaciones: observaciones.trim() || undefined,
@@ -298,6 +300,20 @@ export default function FormularioActivo({ activoExistente }: PropsFormularioAct
                 value={direccionIp}
                 onChange={(e) => setDireccionIp(e.target.value)}
               />
+            </div>
+            <div className="col-md-4">
+              <label className="form-label small fw-semibold">Responsable / Usuario asignado</label>
+              <select
+                className="form-select"
+                value={usuarioAsignadoId ?? 0}
+                onChange={(e) => setUsuarioAsignadoId(Number(e.target.value) || undefined)}
+              >
+                <option value={0}>Sin asignar</option>
+                {usuarios.map((u) => (
+                  <option key={u.id} value={u.id}>{u.nombre} {u.apellido}</option>
+                ))}
+              </select>
+              <div className="form-text">Este nombre aparece como responsable en las planillas de mantenimiento.</div>
             </div>
           </div>
         </div>

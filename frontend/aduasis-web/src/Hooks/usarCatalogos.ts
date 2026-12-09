@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 import servicioCatalogos from '../Servicios/servicioCatalogos';
+import { listarUsuarios } from '../Servicios/servicioUsuarios';
 import type { TipoActivo, Marca, ModeloActivo, EstadoActivo, Area, Espacio } from '../Tipos/catalogos';
+import type { Usuario } from '../Tipos/permisos';
 
-/**
- * Hook que carga todos los catálogos necesarios para el formulario de activos.
- * Los modelos se filtran por marca cuando el usuario selecciona una.
- * Los espacios y áreas se filtran por piso.
- */
 export function usarCatalogos(marcaIdSeleccionada?: number) {
   const [tiposActivo, setTiposActivo] = useState<TipoActivo[]>([]);
   const [marcas, setMarcas] = useState<Marca[]>([]);
@@ -14,9 +11,9 @@ export function usarCatalogos(marcaIdSeleccionada?: number) {
   const [estados, setEstados] = useState<EstadoActivo[]>([]);
   const [areas, setAreas] = useState<Area[]>([]);
   const [espacios, setEspacios] = useState<Espacio[]>([]);
+  const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [cargando, setCargando] = useState(true);
 
-  // Cargar catálogos estáticos una sola vez
   useEffect(() => {
     Promise.all([
       servicioCatalogos.obtenerTiposActivo(),
@@ -24,27 +21,26 @@ export function usarCatalogos(marcaIdSeleccionada?: number) {
       servicioCatalogos.obtenerEstadosActivo(),
       servicioCatalogos.obtenerAreas(),
       servicioCatalogos.obtenerEspacios(),
+      listarUsuarios(),
     ])
-      .then(([tipos, marcasData, estadosData, areasData, espaciosData]) => {
+      .then(([tipos, marcasData, estadosData, areasData, espaciosData, usuariosData]) => {
         setTiposActivo(tipos);
         setMarcas(marcasData);
         setEstados(estadosData);
         setAreas(areasData);
         setEspacios(espaciosData);
+        setUsuarios(usuariosData);
       })
       .finally(() => setCargando(false));
   }, []);
 
-  // Recargar modelos cuando cambia la marca seleccionada
   useEffect(() => {
     if (marcaIdSeleccionada) {
-      servicioCatalogos
-        .obtenerModelos(marcaIdSeleccionada)
-        .then(setModelos);
+      servicioCatalogos.obtenerModelos(marcaIdSeleccionada).then(setModelos);
     } else {
       setModelos([]);
     }
   }, [marcaIdSeleccionada]);
 
-  return { tiposActivo, marcas, modelos, estados, areas, espacios, cargando };
+  return { tiposActivo, marcas, modelos, estados, areas, espacios, usuarios, cargando };
 }

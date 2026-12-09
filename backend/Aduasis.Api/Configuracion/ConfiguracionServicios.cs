@@ -26,6 +26,7 @@ public static class ConfiguracionServicios
         servicios.AddScoped<IRepositorioUbicaciones, RepositorioUbicaciones>();
         servicios.AddScoped<IRepositorioHistorial, RepositorioHistorial>();
         servicios.AddScoped<IRepositorioAsignaciones, RepositorioAsignaciones>();
+        servicios.AddScoped<IRepositorioMantenimientos, RepositorioMantenimientos>();
 
         // Servicios
         servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();

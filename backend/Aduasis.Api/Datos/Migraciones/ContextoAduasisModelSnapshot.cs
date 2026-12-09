@@ -504,6 +504,155 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.ToTable("historial_activos", (string)null);
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.Mantenimiento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Anio")
+                        .HasColumnType("integer")
+                        .HasColumnName("anio");
+
+                    b.Property<string>("AreaOrganizacional")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("area_organizacional");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creado_en");
+
+                    b.Property<DateOnly?>("FechaFin")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_fin");
+
+                    b.Property<DateOnly>("FechaInicio")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_inicio");
+
+                    b.Property<string>("Lugar")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("lugar");
+
+                    b.Property<int>("NumeroCorrelativo")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero_correlativo");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text")
+                        .HasColumnName("observaciones");
+
+                    b.Property<int>("RegistradoPorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("registrado_por_id");
+
+                    b.Property<int>("Trimestre")
+                        .HasColumnType("integer")
+                        .HasColumnName("trimestre");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RegistradoPorId");
+
+                    b.HasIndex("Anio", "NumeroCorrelativo")
+                        .IsUnique()
+                        .HasDatabaseName("idx_mantenimientos_anio_correlativo");
+
+                    b.ToTable("mantenimientos", (string)null);
+                });
+
+            modelBuilder.Entity("Aduasis.Api.Modelos.MantenimientoDetalle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActivoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("activo_id");
+
+                    b.Property<string>("EstadoEquipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("estado_equipo");
+
+                    b.Property<DateOnly>("Fecha")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha");
+
+                    b.Property<int>("MantenimientoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mantenimiento_id");
+
+                    b.Property<int>("NumeroFila")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero_fila");
+
+                    b.Property<string>("PrecintoJustificacion")
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("precinto_justificacion");
+
+                    b.Property<string>("PrecintoNumero")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("precinto_numero");
+
+                    b.Property<string>("PrecintoTipo")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("precinto_tipo");
+
+                    b.Property<bool>("TrabajoAs")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_as");
+
+                    b.Property<bool>("TrabajoCp")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_cp");
+
+                    b.Property<bool>("TrabajoDs")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_ds");
+
+                    b.Property<bool>("TrabajoEd")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_ed");
+
+                    b.Property<bool>("TrabajoLg")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_lg");
+
+                    b.Property<bool>("TrabajoMc")
+                        .HasColumnType("boolean")
+                        .HasColumnName("trabajo_mc");
+
+                    b.Property<string>("TrabajoObservacion")
+                        .HasColumnType("text")
+                        .HasColumnName("trabajo_observacion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivoId")
+                        .HasDatabaseName("idx_mantenimiento_detalle_activo_id");
+
+                    b.HasIndex("MantenimientoId")
+                        .HasDatabaseName("idx_mantenimiento_detalle_mantenimiento_id");
+
+                    b.ToTable("mantenimiento_detalle", (string)null);
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.Marca", b =>
                 {
                     b.Property<int>("Id")
@@ -1680,6 +1829,36 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.Mantenimiento", b =>
+                {
+                    b.HasOne("Aduasis.Api.Modelos.Usuario", "RegistradoPor")
+                        .WithMany()
+                        .HasForeignKey("RegistradoPorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RegistradoPor");
+                });
+
+            modelBuilder.Entity("Aduasis.Api.Modelos.MantenimientoDetalle", b =>
+                {
+                    b.HasOne("Aduasis.Api.Modelos.Activo", "Activo")
+                        .WithMany()
+                        .HasForeignKey("ActivoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aduasis.Api.Modelos.Mantenimiento", "Mantenimiento")
+                        .WithMany("Detalles")
+                        .HasForeignKey("MantenimientoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Activo");
+
+                    b.Navigation("Mantenimiento");
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.ModeloActivo", b =>
                 {
                     b.HasOne("Aduasis.Api.Modelos.Marca", "Marca")
@@ -1768,6 +1947,11 @@ namespace Aduasis.Api.Datos.Migraciones
             modelBuilder.Entity("Aduasis.Api.Modelos.EstadoActivo", b =>
                 {
                     b.Navigation("Activos");
+                });
+
+            modelBuilder.Entity("Aduasis.Api.Modelos.Mantenimiento", b =>
+                {
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("Aduasis.Api.Modelos.Marca", b =>

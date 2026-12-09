@@ -15,6 +15,10 @@ import PaginaNuevoUsuario from './Paginas/PaginaNuevoUsuario';
 import PaginaEditarUsuario from './Paginas/PaginaEditarUsuario';
 import PaginaCatalogos from './Paginas/PaginaCatalogos';
 import PaginaUbicaciones from './Paginas/PaginaUbicaciones';
+import PaginaMantenimientos from './Paginas/PaginaMantenimientos';
+import PaginaDetalleMantenimiento from './Paginas/PaginaDetalleMantenimiento';
+import PaginaFormularioMantenimiento from './Paginas/PaginaFormularioMantenimiento';
+import PaginaAgregarActivoMantenimiento from './Paginas/PaginaAgregarActivoMantenimiento';
 
 /**
  * Componente raíz de la aplicación.
@@ -48,6 +52,11 @@ export default function App() {
           <Route path="/usuarios/:id/editar" element={<PaginaEditarUsuario />} />
           <Route path="/catalogos" element={<PaginaCatalogos />} />
           <Route path="/ubicaciones" element={<PaginaUbicaciones />} />
+          <Route path="/mantenimientos" element={<PaginaMantenimientos />} />
+          <Route path="/mantenimientos/nuevo" element={<PaginaFormularioMantenimiento />} />
+          <Route path="/mantenimientos/:id" element={<PaginaDetalleMantenimiento />} />
+          <Route path="/mantenimientos/:id/editar" element={<PaginaFormularioMantenimiento />} />
+          <Route path="/mantenimientos/:id/agregar-activo" element={<PaginaAgregarActivoMantenimiento />} />
           {/* Ruta por defecto dentro del layout */}
           <Route path="/panel/*" element={<Navigate to="/panel" replace />} />
         </Route>
