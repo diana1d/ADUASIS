@@ -1,3 +1,4 @@
+using Aduasis.Api.DTOs.Respuestas;
 using Aduasis.Api.DTOs.Solicitudes;
 using Aduasis.Api.Interfaces;
 using Aduasis.Api.Modelos;
@@ -11,23 +12,28 @@ namespace Aduasis.Api.Controladores;
 [Authorize]
 public class UbicacionesController : ControllerBase
 {
-    private readonly IRepositorioUbicaciones _repoUbicaciones;
+    private readonly IRepositorioUbicaciones _repo;
 
-    public UbicacionesController(IRepositorioUbicaciones repoUbicaciones)
+    public UbicacionesController(IRepositorioUbicaciones repo)
     {
-        _repoUbicaciones = repoUbicaciones;
+        _repo = repo;
     }
 
-    // ── Edificios ────────────────────────────────────
+    // ── Edificios ────────────────────────────────────────────────────────────
 
     [HttpGet("edificios")]
-    public async Task<IActionResult> ObtenerEdificios([FromQuery] bool soloActivos = true) =>
-        Ok(await _repoUbicaciones.ObtenerEdificiosAsync(soloActivos));
-
-    [HttpDelete("edificios/{id:int}")]
-    [Authorize(Roles = "Administrador")]
-    public async Task<IActionResult> EliminarEdificio(int id) =>
-        await _repoUbicaciones.EliminarEdificioAsync(id) ? NoContent() : NotFound();
+    public async Task<IActionResult> ObtenerEdificios([FromQuery] bool soloActivos = true)
+    {
+        var items = await _repo.ObtenerEdificiosAsync(soloActivos);
+        var dto = items.Select(e => new RespuestaEdificio
+        {
+            Id          = e.Id,
+            Nombre      = e.Nombre,
+            Descripcion = e.Descripcion,
+            Activo      = e.Activo
+        });
+        return Ok(dto);
+    }
 
     [HttpPost("edificios")]
     [Authorize(Roles = "Administrador")]
@@ -35,15 +41,15 @@ public class UbicacionesController : ControllerBase
     {
         try
         {
-            var edificio = new Edificio
+            var entidad = new Edificio
             {
                 Nombre      = solicitud.Nombre.Trim(),
                 Descripcion = solicitud.Descripcion?.Trim(),
                 Activo      = true,
                 CreadoEn    = DateTime.UtcNow
             };
-            var creado = await _repoUbicaciones.AgregarEdificioAsync(edificio);
-            return CreatedAtAction(nameof(ObtenerEdificios), new { id = creado.Id }, creado);
+            var creado = await _repo.AgregarEdificioAsync(entidad);
+            return StatusCode(201, new RespuestaEdificio { Id = creado.Id, Nombre = creado.Nombre, Descripcion = creado.Descripcion, Activo = creado.Activo });
         }
         catch (Exception ex) when (EsDuplicado(ex))
         {
@@ -55,26 +61,38 @@ public class UbicacionesController : ControllerBase
     [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> ActualizarEdificio(int id, [FromBody] SolicitudCatalogoUbicacion solicitud)
     {
-        var existente = await _repoUbicaciones.ObtenerEdificioPorIdAsync(id);
-        if (existente is null) return NotFound(new { mensaje = "Edificio no encontrado." });
+        var entidad = await _repo.ObtenerEdificioPorIdAsync(id);
+        if (entidad is null) return NotFound(new { mensaje = "Edificio no encontrado." });
 
-        existente.Nombre      = solicitud.Nombre.Trim();
-        existente.Descripcion = solicitud.Descripcion?.Trim();
-        existente.Activo      = solicitud.Activo;
-        await _repoUbicaciones.ActualizarEdificioAsync(existente);
-        return Ok(existente);
+        entidad.Nombre      = solicitud.Nombre.Trim();
+        entidad.Descripcion = solicitud.Descripcion?.Trim();
+        entidad.Activo      = solicitud.Activo;
+        await _repo.ActualizarEdificioAsync(entidad);
+        return Ok(new RespuestaEdificio { Id = entidad.Id, Nombre = entidad.Nombre, Descripcion = entidad.Descripcion, Activo = entidad.Activo });
     }
 
-    // ── Pisos ────────────────────────────────────────
+    [HttpDelete("edificios/{id:int}")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> EliminarEdificio(int id) =>
+        await _repo.EliminarEdificioAsync(id) ? NoContent() : NotFound();
+
+    // ── Pisos ────────────────────────────────────────────────────────────────
 
     [HttpGet("pisos")]
-    public async Task<IActionResult> ObtenerPisos([FromQuery] int? edificioId = null, [FromQuery] bool soloActivos = true) =>
-        Ok(await _repoUbicaciones.ObtenerPisosAsync(edificioId, soloActivos));
-
-    [HttpDelete("pisos/{id:int}")]
-    [Authorize(Roles = "Administrador")]
-    public async Task<IActionResult> EliminarPiso(int id) =>
-        await _repoUbicaciones.EliminarPisoAsync(id) ? NoContent() : NotFound();
+    public async Task<IActionResult> ObtenerPisos([FromQuery] int? edificioId = null, [FromQuery] bool soloActivos = true)
+    {
+        var items = await _repo.ObtenerPisosAsync(edificioId, soloActivos);
+        var dto = items.Select(p => new RespuestaPiso
+        {
+            Id              = p.Id,
+            EdificioId      = p.EdificioId,
+            NombreEdificio  = p.Edificio?.Nombre ?? string.Empty,
+            Nombre          = p.Nombre,
+            Orden           = p.Orden,
+            Activo          = p.Activo
+        });
+        return Ok(dto);
+    }
 
     [HttpPost("pisos")]
     [Authorize(Roles = "Administrador")]
@@ -82,7 +100,7 @@ public class UbicacionesController : ControllerBase
     {
         try
         {
-            var piso = new Piso
+            var entidad = new Piso
             {
                 EdificioId = solicitud.EdificioId,
                 Nombre     = solicitud.Nombre.Trim(),
@@ -90,12 +108,10 @@ public class UbicacionesController : ControllerBase
                 Activo     = true,
                 CreadoEn   = DateTime.UtcNow
             };
-            var creado = await _repoUbicaciones.AgregarPisoAsync(piso);
-            return CreatedAtAction(nameof(ObtenerPisos), new { id = creado.Id }, creado);
+            var creado = await _repo.AgregarPisoAsync(entidad);
+            return StatusCode(201, new RespuestaPiso { Id = creado.Id, EdificioId = creado.EdificioId, Nombre = creado.Nombre, Orden = creado.Orden, Activo = creado.Activo });
         }
-        catch (Exception ex) when (ex.InnerException?.Message.Contains("23505") == true
-                                || ex.InnerException?.Message.Contains("unicidad") == true
-                                || ex.InnerException?.Message.Contains("unique") == true)
+        catch (Exception ex) when (EsDuplicado(ex))
         {
             return Conflict(new { mensaje = "Ya existe un piso con ese nombre en este edificio." });
         }
@@ -105,26 +121,38 @@ public class UbicacionesController : ControllerBase
     [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> ActualizarPiso(int id, [FromBody] SolicitudCatalogoPiso solicitud)
     {
-        var existente = await _repoUbicaciones.ObtenerPisoPorIdAsync(id);
-        if (existente is null) return NotFound(new { mensaje = "Piso no encontrado." });
+        var entidad = await _repo.ObtenerPisoPorIdAsync(id);
+        if (entidad is null) return NotFound(new { mensaje = "Piso no encontrado." });
 
-        existente.Nombre = solicitud.Nombre.Trim();
-        existente.Orden  = solicitud.Orden;
-        existente.Activo = solicitud.Activo;
-        await _repoUbicaciones.ActualizarPisoAsync(existente);
-        return Ok(existente);
+        entidad.Nombre = solicitud.Nombre.Trim();
+        entidad.Orden  = solicitud.Orden;
+        entidad.Activo = solicitud.Activo;
+        await _repo.ActualizarPisoAsync(entidad);
+        return Ok(new RespuestaPiso { Id = entidad.Id, EdificioId = entidad.EdificioId, Nombre = entidad.Nombre, Orden = entidad.Orden, Activo = entidad.Activo });
     }
 
-    // ── Áreas ────────────────────────────────────────
+    [HttpDelete("pisos/{id:int}")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> EliminarPiso(int id) =>
+        await _repo.EliminarPisoAsync(id) ? NoContent() : NotFound();
+
+    // ── Áreas ────────────────────────────────────────────────────────────────
 
     [HttpGet("areas")]
-    public async Task<IActionResult> ObtenerAreas([FromQuery] int? pisoId = null, [FromQuery] bool soloActivos = true) =>
-        Ok(await _repoUbicaciones.ObtenerAreasAsync(pisoId, soloActivos));
-
-    [HttpDelete("areas/{id:int}")]
-    [Authorize(Roles = "Administrador")]
-    public async Task<IActionResult> EliminarArea(int id) =>
-        await _repoUbicaciones.EliminarAreaAsync(id) ? NoContent() : NotFound();
+    public async Task<IActionResult> ObtenerAreas([FromQuery] int? pisoId = null, [FromQuery] bool soloActivos = true)
+    {
+        var items = await _repo.ObtenerAreasAsync(pisoId, soloActivos);
+        var dto = items.Select(a => new RespuestaArea
+        {
+            Id          = a.Id,
+            PisoId      = a.PisoId,
+            NombrePiso  = a.Piso?.Nombre ?? string.Empty,
+            Nombre      = a.Nombre,
+            Descripcion = a.Descripcion,
+            Activo      = a.Activo
+        });
+        return Ok(dto);
+    }
 
     [HttpPost("areas")]
     [Authorize(Roles = "Administrador")]
@@ -132,7 +160,7 @@ public class UbicacionesController : ControllerBase
     {
         try
         {
-            var area = new Area
+            var entidad = new Area
             {
                 PisoId      = solicitud.PisoId,
                 Nombre      = solicitud.Nombre.Trim(),
@@ -140,8 +168,8 @@ public class UbicacionesController : ControllerBase
                 Activo      = true,
                 CreadoEn    = DateTime.UtcNow
             };
-            var creada = await _repoUbicaciones.AgregarAreaAsync(area);
-            return CreatedAtAction(nameof(ObtenerAreas), new { id = creada.Id }, creada);
+            var creada = await _repo.AgregarAreaAsync(entidad);
+            return StatusCode(201, new RespuestaArea { Id = creada.Id, PisoId = creada.PisoId, Nombre = creada.Nombre, Descripcion = creada.Descripcion, Activo = creada.Activo });
         }
         catch (Exception ex) when (EsDuplicado(ex))
         {
@@ -153,26 +181,38 @@ public class UbicacionesController : ControllerBase
     [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> ActualizarArea(int id, [FromBody] SolicitudCatalogoArea solicitud)
     {
-        var existente = await _repoUbicaciones.ObtenerAreaPorIdAsync(id);
-        if (existente is null) return NotFound(new { mensaje = "Área no encontrada." });
+        var entidad = await _repo.ObtenerAreaPorIdAsync(id);
+        if (entidad is null) return NotFound(new { mensaje = "Área no encontrada." });
 
-        existente.Nombre      = solicitud.Nombre.Trim();
-        existente.Descripcion = solicitud.Descripcion?.Trim();
-        existente.Activo      = solicitud.Activo;
-        await _repoUbicaciones.ActualizarAreaAsync(existente);
-        return Ok(existente);
+        entidad.Nombre      = solicitud.Nombre.Trim();
+        entidad.Descripcion = solicitud.Descripcion?.Trim();
+        entidad.Activo      = solicitud.Activo;
+        await _repo.ActualizarAreaAsync(entidad);
+        return Ok(new RespuestaArea { Id = entidad.Id, PisoId = entidad.PisoId, Nombre = entidad.Nombre, Descripcion = entidad.Descripcion, Activo = entidad.Activo });
     }
 
-    // ── Espacios ─────────────────────────────────────
+    [HttpDelete("areas/{id:int}")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> EliminarArea(int id) =>
+        await _repo.EliminarAreaAsync(id) ? NoContent() : NotFound();
+
+    // ── Espacios ─────────────────────────────────────────────────────────────
 
     [HttpGet("espacios")]
-    public async Task<IActionResult> ObtenerEspacios([FromQuery] int? pisoId = null, [FromQuery] bool soloActivos = true) =>
-        Ok(await _repoUbicaciones.ObtenerEspaciosAsync(pisoId, soloActivos));
-
-    [HttpDelete("espacios/{id:int}")]
-    [Authorize(Roles = "Administrador")]
-    public async Task<IActionResult> EliminarEspacio(int id) =>
-        await _repoUbicaciones.EliminarEspacioAsync(id) ? NoContent() : NotFound();
+    public async Task<IActionResult> ObtenerEspacios([FromQuery] int? pisoId = null, [FromQuery] bool soloActivos = true)
+    {
+        var items = await _repo.ObtenerEspaciosAsync(pisoId, soloActivos);
+        var dto = items.Select(e => new RespuestaEspacio
+        {
+            Id          = e.Id,
+            PisoId      = e.PisoId,
+            NombrePiso  = e.Piso?.Nombre ?? string.Empty,
+            Nombre      = e.Nombre,
+            Descripcion = e.Descripcion,
+            Activo      = e.Activo
+        });
+        return Ok(dto);
+    }
 
     [HttpPost("espacios")]
     [Authorize(Roles = "Administrador")]
@@ -180,7 +220,7 @@ public class UbicacionesController : ControllerBase
     {
         try
         {
-            var espacio = new Espacio
+            var entidad = new Espacio
             {
                 PisoId      = solicitud.PisoId,
                 Nombre      = solicitud.Nombre.Trim(),
@@ -188,8 +228,8 @@ public class UbicacionesController : ControllerBase
                 Activo      = true,
                 CreadoEn    = DateTime.UtcNow
             };
-            var creado = await _repoUbicaciones.AgregarEspacioAsync(espacio);
-            return CreatedAtAction(nameof(ObtenerEspacios), new { id = creado.Id }, creado);
+            var creado = await _repo.AgregarEspacioAsync(entidad);
+            return StatusCode(201, new RespuestaEspacio { Id = creado.Id, PisoId = creado.PisoId, Nombre = creado.Nombre, Descripcion = creado.Descripcion, Activo = creado.Activo });
         }
         catch (Exception ex) when (EsDuplicado(ex))
         {
@@ -201,17 +241,23 @@ public class UbicacionesController : ControllerBase
     [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> ActualizarEspacio(int id, [FromBody] SolicitudCatalogoEspacio solicitud)
     {
-        var existente = await _repoUbicaciones.ObtenerEspacioPorIdAsync(id);
-        if (existente is null) return NotFound(new { mensaje = "Espacio no encontrado." });
+        var entidad = await _repo.ObtenerEspacioPorIdAsync(id);
+        if (entidad is null) return NotFound(new { mensaje = "Espacio no encontrado." });
 
-        existente.Nombre      = solicitud.Nombre.Trim();
-        existente.Descripcion = solicitud.Descripcion?.Trim();
-        existente.Activo      = solicitud.Activo;
-        await _repoUbicaciones.ActualizarEspacioAsync(existente);
-        return Ok(existente);
+        entidad.Nombre      = solicitud.Nombre.Trim();
+        entidad.Descripcion = solicitud.Descripcion?.Trim();
+        entidad.Activo      = solicitud.Activo;
+        await _repo.ActualizarEspacioAsync(entidad);
+        return Ok(new RespuestaEspacio { Id = entidad.Id, PisoId = entidad.PisoId, Nombre = entidad.Nombre, Descripcion = entidad.Descripcion, Activo = entidad.Activo });
     }
 
-    // ── Helper ───────────────────────────────────────
+    [HttpDelete("espacios/{id:int}")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> EliminarEspacio(int id) =>
+        await _repo.EliminarEspacioAsync(id) ? NoContent() : NotFound();
+
+    // ── Helper ───────────────────────────────────────────────────────────────
+
     private static bool EsDuplicado(Exception ex) =>
         ex.InnerException?.Message.Contains("23505") == true ||
         ex.InnerException?.Message.Contains("unicidad") == true ||
