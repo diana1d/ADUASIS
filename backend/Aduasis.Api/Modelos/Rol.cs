@@ -15,4 +15,5 @@ public class Rol
 
     // Navegación
     public ICollection<Usuario> Usuarios { get; set; } = [];
+    public ICollection<PermisoRol> PermisosRol { get; set; } = new List<PermisoRol>();
 }

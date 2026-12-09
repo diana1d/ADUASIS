@@ -710,6 +710,407 @@ namespace Aduasis.Api.Datos.Migraciones
                         });
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.Modulo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activo");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("codigo");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Icono")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("icono");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.Property<int>("Orden")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("orden");
+
+                    b.Property<string>("Ruta")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ruta");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("modulos", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Codigo = "panel",
+                            Icono = "bi-speedometer2",
+                            Nombre = "Panel",
+                            Orden = 1,
+                            Ruta = "/panel"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Codigo = "activos",
+                            Icono = "bi-pc-display",
+                            Nombre = "Activos",
+                            Orden = 2,
+                            Ruta = "/activos"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activo = true,
+                            Codigo = "ubicaciones",
+                            Icono = "bi-geo-alt",
+                            Nombre = "Ubicaciones",
+                            Orden = 3,
+                            Ruta = "/ubicaciones"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activo = true,
+                            Codigo = "mantenimientos",
+                            Icono = "bi-tools",
+                            Nombre = "Mantenimientos",
+                            Orden = 4,
+                            Ruta = "/mantenimientos"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activo = true,
+                            Codigo = "tickets",
+                            Icono = "bi-ticket-perforated",
+                            Nombre = "Tickets",
+                            Orden = 5,
+                            Ruta = "/tickets"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Activo = true,
+                            Codigo = "visualizacion3d",
+                            Icono = "bi-box",
+                            Nombre = "Visualización 3D",
+                            Orden = 6,
+                            Ruta = "/visualizacion"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Activo = true,
+                            Codigo = "reportes",
+                            Icono = "bi-bar-chart",
+                            Nombre = "Reportes",
+                            Orden = 7,
+                            Ruta = "/reportes"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Activo = true,
+                            Codigo = "usuarios",
+                            Icono = "bi-people",
+                            Nombre = "Usuarios",
+                            Orden = 8,
+                            Ruta = "/usuarios"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Activo = true,
+                            Codigo = "configuracion",
+                            Icono = "bi-gear",
+                            Nombre = "Configuración",
+                            Orden = 9,
+                            Ruta = "/configuracion"
+                        });
+                });
+
+            modelBuilder.Entity("Aduasis.Api.Modelos.PermisoRol", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ModuloId")
+                        .HasColumnType("integer")
+                        .HasColumnName("modulo_id");
+
+                    b.Property<bool>("PuedeCrear")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("puede_crear");
+
+                    b.Property<bool>("PuedeEditar")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("puede_editar");
+
+                    b.Property<bool>("PuedeEliminar")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("puede_eliminar");
+
+                    b.Property<bool>("PuedeVer")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("puede_ver");
+
+                    b.Property<int>("RolId")
+                        .HasColumnType("integer")
+                        .HasColumnName("rol_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ModuloId");
+
+                    b.HasIndex("RolId", "ModuloId")
+                        .IsUnique();
+
+                    b.ToTable("permisos_rol", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ModuloId = 1,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ModuloId = 2,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ModuloId = 3,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ModuloId = 4,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ModuloId = 5,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ModuloId = 6,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ModuloId = 7,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ModuloId = 8,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ModuloId = 9,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = true,
+                            PuedeVer = true,
+                            RolId = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ModuloId = 1,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ModuloId = 2,
+                            PuedeCrear = false,
+                            PuedeEditar = true,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ModuloId = 3,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ModuloId = 4,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ModuloId = 5,
+                            PuedeCrear = true,
+                            PuedeEditar = true,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ModuloId = 6,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ModuloId = 7,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 3
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ModuloId = 1,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 2
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ModuloId = 3,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 2
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ModuloId = 5,
+                            PuedeCrear = true,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 2
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ModuloId = 6,
+                            PuedeCrear = false,
+                            PuedeEditar = false,
+                            PuedeEliminar = false,
+                            PuedeVer = true,
+                            RolId = 2
+                        });
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.Piso", b =>
                 {
                     b.Property<int>("Id")
@@ -1260,6 +1661,25 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.Navigation("Marca");
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.PermisoRol", b =>
+                {
+                    b.HasOne("Aduasis.Api.Modelos.Modulo", "Modulo")
+                        .WithMany("PermisosRol")
+                        .HasForeignKey("ModuloId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aduasis.Api.Modelos.Rol", "Rol")
+                        .WithMany("PermisosRol")
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Modulo");
+
+                    b.Navigation("Rol");
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.Piso", b =>
                 {
                     b.HasOne("Aduasis.Api.Modelos.Edificio", "Edificio")
@@ -1332,6 +1752,11 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.Navigation("Activos");
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.Modulo", b =>
+                {
+                    b.Navigation("PermisosRol");
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.Piso", b =>
                 {
                     b.Navigation("Areas");
@@ -1341,6 +1766,8 @@ namespace Aduasis.Api.Datos.Migraciones
 
             modelBuilder.Entity("Aduasis.Api.Modelos.Rol", b =>
                 {
+                    b.Navigation("PermisosRol");
+
                     b.Navigation("Usuarios");
                 });
 

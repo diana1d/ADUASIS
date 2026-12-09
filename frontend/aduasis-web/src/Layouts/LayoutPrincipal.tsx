@@ -1,111 +1,112 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { usarSesion } from '../Hooks/usarSesion';
+import { usarPermisos } from '../Hooks/usarPermisos';
 import servicioAutenticacion from '../Servicios/servicioAutenticacion';
 
-/**
- * Layout principal de la aplicación.
- * Contiene la barra de navegación lateral y el área de contenido.
- * Renderiza el componente hijo correspondiente a la ruta activa
- * mediante <Outlet /> de react-router-dom.
- */
 export default function LayoutPrincipal() {
   const { usuario, cerrarSesion } = usarSesion();
-  const navegar = useNavigate();
+  const { modulos, cargado, cargarPermisos, limpiarPermisos } = usarPermisos();
+  const navigate = useNavigate();
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  // Cargar permisos al montar el layout (una sola vez)
+  useEffect(() => {
+    if (!cargado) {
+      cargarPermisos();
+    }
+  }, [cargado, cargarPermisos]);
 
   const manejarCerrarSesion = async () => {
     try {
       await servicioAutenticacion.cerrarSesion();
+    } catch {
+      // Si falla el logout en el servidor igual limpiamos localmente
     } finally {
+      limpiarPermisos();
       cerrarSesion();
-      navegar('/');
+      navigate('/');
     }
   };
 
   return (
-    <div className="d-flex vh-100 overflow-hidden">
-      {/* ── Barra lateral ── */}
+    <div className="d-flex" style={{ minHeight: '100vh' }}>
+      {/* Barra lateral */}
       <nav
-        className="d-flex flex-column flex-shrink-0 p-3 text-white"
-        style={{ width: '240px', backgroundColor: '#1a3a5c' }}
+        className="d-flex flex-column bg-dark text-white"
+        style={{ width: '240px', minHeight: '100vh', flexShrink: 0 }}
       >
         {/* Logo / nombre del sistema */}
-        <div className="mb-4 text-center">
-          <div className="fw-bold fs-5">ADUASIS</div>
-          <div className="text-white-50 small">Aduana Nacional</div>
+        <div className="p-3 border-bottom border-secondary">
+          <div className="d-flex align-items-center gap-2">
+            <i className="bi bi-shield-check fs-4 text-primary"></i>
+            <div>
+              <div className="fw-bold" style={{ fontSize: '0.95rem' }}>ADUASIS</div>
+              <div className="text-secondary" style={{ fontSize: '0.7rem' }}>Aduana Nacional La Paz</div>
+            </div>
+          </div>
         </div>
 
-        <hr className="border-secondary" />
-
-        {/* Menú de navegación */}
-        <ul className="nav nav-pills flex-column gap-1 mb-auto">
-          <li className="nav-item">
-            <NavLink
-              to="/panel"
-              className={({ isActive }) =>
-                `nav-link text-white ${isActive ? 'active' : 'opacity-75'}`
-              }
-            >
-              <i className="bi bi-speedometer2 me-2"></i>
-              Panel
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink
-              to="/activos"
-              className={({ isActive }) =>
-                `nav-link text-white ${isActive ? 'active' : 'opacity-75'}`
-              }
-            >
-              <i className="bi bi-pc-display me-2"></i>
-              Activos
-            </NavLink>
-          </li>
-          {usuario?.rol === 'Administrador' && (
-            <li className="nav-item">
+        {/* Módulos disponibles según permisos */}
+        <ul className="nav flex-column p-2 flex-grow-1">
+          {modulos.map((modulo) => (
+            <li key={modulo.codigo} className="nav-item">
               <NavLink
-                to="/ubicaciones"
+                to={modulo.ruta || '#'}
                 className={({ isActive }) =>
-                  `nav-link text-white ${isActive ? 'active' : 'opacity-75'}`
+                  `nav-link d-flex align-items-center gap-2 rounded px-2 py-2 mb-1 ${
+                    isActive
+                      ? 'bg-primary text-white'
+                      : 'text-secondary hover-text-white'
+                  }`
                 }
+                style={{ fontSize: '0.88rem' }}
               >
-                <i className="bi bi-geo-alt me-2"></i>
-                Ubicaciones
+                <i className={`bi ${modulo.icono || 'bi-circle'}`}></i>
+                {modulo.nombre}
               </NavLink>
             </li>
-          )}
+          ))}
         </ul>
 
-        <hr className="border-secondary" />
-
-        {/* Información del usuario */}
-        <div className="d-flex align-items-center gap-2 mb-2">
-          <div
-            className="rounded-circle bg-white d-flex align-items-center justify-content-center text-primary fw-bold"
-            style={{ width: 36, height: 36, fontSize: 14 }}
+        {/* Info del usuario al pie */}
+        <div className="p-3 border-top border-secondary">
+          <div className="d-flex align-items-center gap-2 mb-2">
+            <i className="bi bi-person-circle fs-5 text-secondary"></i>
+            <div style={{ fontSize: '0.8rem' }}>
+              <div className="fw-semibold text-white">{usuario?.nombreCompleto}</div>
+              <div className="text-secondary">{usuario?.rol}</div>
+            </div>
+          </div>
+          <button
+            onClick={manejarCerrarSesion}
+            className="btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-1"
           >
-            {usuario?.nombreCompleto?.charAt(0).toUpperCase() ?? 'U'}
-          </div>
-          <div>
-            <div className="small fw-semibold text-truncate" style={{ maxWidth: 140 }}>
-              {usuario?.nombreCompleto}
-            </div>
-            <div className="text-white-50" style={{ fontSize: 11 }}>
-              {usuario?.rol}
-            </div>
-          </div>
+            <i className="bi bi-box-arrow-left"></i>
+            Cerrar sesión
+          </button>
         </div>
-
-        <button
-          className="btn btn-outline-light btn-sm"
-          onClick={manejarCerrarSesion}
-        >
-          <i className="bi bi-box-arrow-left me-1"></i>
-          Cerrar sesión
-        </button>
       </nav>
 
-      {/* ── Área de contenido ── */}
-      <main className="flex-grow-1 overflow-auto bg-light">
+      {/* Contenido principal */}
+      <main className="flex-grow-1 bg-light" style={{ overflow: 'auto' }}>
+        {/* Cabecera superior */}
+        <header className="bg-white border-bottom px-4 py-2 d-flex align-items-center justify-content-between sticky-top">
+          <button
+            className="btn btn-sm btn-outline-secondary d-md-none"
+            onClick={() => setMenuAbierto(!menuAbierto)}
+          >
+            <i className="bi bi-list"></i>
+          </button>
+          <div className="text-muted" style={{ fontSize: '0.85rem' }}>
+            Sistema de Gestión de Activos Tecnológicos
+          </div>
+          <div className="d-flex align-items-center gap-2">
+            <span className="badge bg-primary">{usuario?.rol}</span>
+          </div>
+        </header>
+
+        {/* Contenido de cada página */}
         <div className="p-4">
           <Outlet />
         </div>

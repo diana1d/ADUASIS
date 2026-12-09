@@ -39,6 +39,10 @@ public class ContextoAduasis : DbContext
     public DbSet<HistorialActivo> HistorialActivos => Set<HistorialActivo>();
     public DbSet<Asignacion> Asignaciones => Set<Asignacion>();
 
+    // ── Módulos y Permisos ───────────────────────────
+    public DbSet<Modulo> Modulos => Set<Modulo>();
+    public DbSet<PermisoRol> PermisosRol => Set<PermisoRol>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

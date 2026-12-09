@@ -31,6 +31,7 @@ public static class ConfiguracionServicios
         servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
         servicios.AddScoped<IServicioActivos, ServicioActivos>();
         servicios.AddScoped<IServicioHistorial, ServicioHistorial>();
+        servicios.AddScoped<IServicioUsuarios, ServicioUsuarios>();
         // ServicioHistorial se registra también como concreto para que
         // ServicioActivos pueda inyectarlo directamente (métodos internos)
         servicios.AddScoped<ServicioHistorial>();
