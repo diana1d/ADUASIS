@@ -254,6 +254,130 @@ namespace Aduasis.Api.Datos.Migraciones
                     b.ToTable("asignaciones", (string)null);
                 });
 
+            modelBuilder.Entity("Aduasis.Api.Modelos.ConfiguracionSistema", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Clave")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("clave");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Grupo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("grupo");
+
+                    b.Property<string>("Valor")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("valor");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Clave")
+                        .IsUnique()
+                        .HasDatabaseName("idx_configuracion_sistema_clave");
+
+                    b.ToTable("configuracion_sistema", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Clave = "institucion_nombre",
+                            Descripcion = "Nombre de la institución",
+                            Grupo = "Institución",
+                            Valor = "Aduana Nacional"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Clave = "institucion_sigla",
+                            Descripcion = "Sigla de la institución",
+                            Grupo = "Institución",
+                            Valor = "AN"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Clave = "institucion_regional",
+                            Descripcion = "Nombre de la regional",
+                            Grupo = "Institución",
+                            Valor = "Gerencia Regional La Paz"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Clave = "institucion_direccion",
+                            Descripcion = "Dirección de la institución",
+                            Grupo = "Institución",
+                            Valor = "La Paz, Bolivia"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Clave = "lugar_default",
+                            Descripcion = "Lugar por defecto en planillas",
+                            Grupo = "Planillas",
+                            Valor = "La Paz"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Clave = "area_org_default",
+                            Descripcion = "Área organizacional por defecto",
+                            Grupo = "Planillas",
+                            Valor = "GRLPZ/ILP"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Clave = "trimestre_actual",
+                            Descripcion = "Trimestre actual (1-4)",
+                            Grupo = "Planillas",
+                            Valor = "1"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Clave = "anio_actual",
+                            Descripcion = "Año actual",
+                            Grupo = "Planillas",
+                            Valor = "2026"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Clave = "sistema_nombre",
+                            Descripcion = "Nombre del sistema",
+                            Grupo = "Sistema",
+                            Valor = "ADUASIS"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Clave = "sistema_version",
+                            Descripcion = "Versión del sistema",
+                            Grupo = "Sistema",
+                            Valor = "1.0.0"
+                        });
+                });
+
             modelBuilder.Entity("Aduasis.Api.Modelos.Edificio", b =>
                 {
                     b.Property<int>("Id")

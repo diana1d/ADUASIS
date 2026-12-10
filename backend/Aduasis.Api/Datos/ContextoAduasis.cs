@@ -47,6 +47,9 @@ public class ContextoAduasis : DbContext
     public DbSet<Mantenimiento> Mantenimientos => Set<Mantenimiento>();
     public DbSet<MantenimientoDetalle> MantenimientoDetalles => Set<MantenimientoDetalle>();
 
+    // ── Configuración del sistema ─────────────────────
+    public DbSet<ConfiguracionSistema> ConfiguracionSistema => Set<ConfiguracionSistema>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
