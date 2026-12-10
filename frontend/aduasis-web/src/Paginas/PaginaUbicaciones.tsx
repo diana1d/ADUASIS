@@ -483,13 +483,14 @@ function TablaAreas() {
 
 function TablaEspacios() {
   const [pisos, setPisos]         = useState<Piso[]>([]);
+  const [areas, setAreas]         = useState<Area[]>([]);
   const [items, setItems]         = useState<Espacio[]>([]);
   const [pisoId, setPisoId]       = useState<number>(0);
   const [cargandoPisos, setCargandoPisos] = useState(true);
   const [cargando, setCargando]   = useState(false);
   const [editando, setEditando]   = useState<Espacio | null>(null);
   const [modoNuevo, setModoNuevo] = useState(false);
-  const [form, setForm]           = useState({ nombre: '', descripcion: '' });
+  const [form, setForm]           = useState({ nombre: '', descripcion: '', areaId: 0 });
   const [guardando, setGuardando] = useState(false);
   const [error, setError]         = useState<string | null>(null);
 
@@ -502,6 +503,14 @@ function TablaEspacios() {
       })
       .finally(() => setCargandoPisos(false));
   }, []);
+
+  // Cargar áreas cuando cambia el piso
+  useEffect(() => {
+    if (!pisoId) return;
+    clienteHttp.get<Area[]>(`/ubicaciones/areas?pisoId=${pisoId}&soloActivos=false`)
+      .then(r => { setAreas(r.data); setForm(p => ({ ...p, areaId: r.data[0]?.id ?? 0 })); })
+      .catch(() => setAreas([]));
+  }, [pisoId]);
 
   const cargar = useCallback(async (pId: number) => {
     if (!pId) return;
@@ -520,8 +529,8 @@ function TablaEspacios() {
     if (pisoId > 0) cargar(pisoId);
   }, [pisoId, cargar]);
 
-  const abrirNuevo  = () => { setModoNuevo(true); setEditando(null); setForm({ nombre: '', descripcion: '' }); setError(null); };
-  const abrirEditar = (e: Espacio) => { setModoNuevo(false); setEditando(e); setForm({ nombre: e.nombre, descripcion: e.descripcion ?? '' }); setError(null); };
+  const abrirNuevo  = () => { setModoNuevo(true); setEditando(null); setForm({ nombre: '', descripcion: '', areaId: areas[0]?.id ?? 0 }); setError(null); };
+  const abrirEditar = (e: Espacio) => { setModoNuevo(false); setEditando(e); setForm({ nombre: e.nombre, descripcion: e.descripcion ?? '', areaId: (e as unknown as { areaId?: number }).areaId ?? 0 }); setError(null); };
   const cancelar    = () => { setModoNuevo(false); setEditando(null); setError(null); };
 
   const guardar = async () => {
@@ -529,10 +538,11 @@ function TablaEspacios() {
     if (!pisoId) { setError('Selecciona un piso.'); return; }
     setGuardando(true); setError(null);
     try {
+      const payload = { nombre: form.nombre.trim(), descripcion: form.descripcion.trim() || null, pisoId, areaId: form.areaId || null };
       if (modoNuevo) {
-        await clienteHttp.post('/ubicaciones/espacios', { nombre: form.nombre.trim(), descripcion: form.descripcion.trim() || null, pisoId });
+        await clienteHttp.post('/ubicaciones/espacios', payload);
       } else if (editando) {
-        await clienteHttp.put(`/ubicaciones/espacios/${editando.id}`, { nombre: form.nombre.trim(), descripcion: form.descripcion.trim() || null, pisoId, activo: editando.activo });
+        await clienteHttp.put(`/ubicaciones/espacios/${editando.id}`, { ...payload, activo: editando.activo });
       }
       cancelar();
       await cargar(pisoId);
@@ -554,14 +564,16 @@ function TablaEspacios() {
 
   return (
     <div>
-      <div className="d-flex align-items-center gap-2 mb-3">
-        <label className="form-label mb-0 fw-semibold small">Piso:</label>
-        <select className="form-select form-select-sm" style={{ width: '220px' }}
-          value={pisoId} onChange={e => setPisoId(parseInt(e.target.value))}>
-          {pisos.length === 0
-            ? <option value={0}>— Sin pisos —</option>
-            : pisos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
-        </select>
+      <div className="d-flex align-items-center gap-3 mb-3 flex-wrap">
+        <div className="d-flex align-items-center gap-2">
+          <label className="form-label mb-0 fw-semibold small">Piso:</label>
+          <select className="form-select form-select-sm" style={{ width: '180px' }}
+            value={pisoId} onChange={e => setPisoId(parseInt(e.target.value))}>
+            {pisos.length === 0
+              ? <option value={0}>— Sin pisos —</option>
+              : pisos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+          </select>
+        </div>
       </div>
 
       {cargando ? <Cargando /> : (
@@ -577,14 +589,15 @@ function TablaEspacios() {
             <div className="card border-0 shadow-sm">
               <table className="table table-hover align-middle mb-0">
                 <thead className="">
-                  <tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
+                  <tr><th>Nombre</th><th>Área</th><th>Descripción</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
                 </thead>
                 <tbody>
                   {items.length === 0
-                    ? <tr><td colSpan={4} className="text-center text-muted py-4">Sin espacios registrados para este piso.</td></tr>
+                    ? <tr><td colSpan={5} className="text-center text-muted py-4">Sin espacios registrados para este piso.</td></tr>
                     : items.map(e => (
                       <tr key={e.id} className={editando?.id === e.id ? 'table-primary' : ''}>
                         <td className="fw-semibold">{e.nombre}</td>
+                        <td className="text-muted small">{(e as unknown as { areaNombre?: string }).areaNombre ?? '—'}</td>
                         <td className="text-muted small">{e.descripcion || '—'}</td>
                         <td><span className={`badge ${e.activo ? 'bg-success' : 'bg-secondary'}`}>{e.activo ? 'Activo' : 'Inactivo'}</span></td>
                         <td className="d-flex gap-1">
@@ -608,7 +621,15 @@ function TablaEspacios() {
                   <div className="mb-3">
                     <label className="form-label fw-semibold small">Nombre *</label>
                     <input className="form-control form-control-sm" value={form.nombre}
-                      onChange={e => setForm(p => ({ ...p, nombre: e.target.value }))} placeholder="Ej: Oficina 201" />
+                      onChange={e => setForm(p => ({ ...p, nombre: e.target.value }))} placeholder="Ej: Puesto 01" />
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label fw-semibold small">Área</label>
+                    <select className="form-select form-select-sm" value={form.areaId}
+                      onChange={e => setForm(p => ({ ...p, areaId: parseInt(e.target.value) }))}>
+                      <option value={0}>— Sin área —</option>
+                      {areas.map(a => <option key={a.id} value={a.id}>{a.nombre}</option>)}
+                    </select>
                   </div>
                   <div className="mb-3">
                     <label className="form-label fw-semibold small">Descripción</label>

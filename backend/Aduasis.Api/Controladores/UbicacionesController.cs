@@ -207,6 +207,8 @@ public class UbicacionesController : ControllerBase
             Id          = e.Id,
             PisoId      = e.PisoId,
             NombrePiso  = e.Piso?.Nombre ?? string.Empty,
+            AreaId      = e.AreaId,
+            AreaNombre  = e.Area?.Nombre,
             Nombre      = e.Nombre,
             Descripcion = e.Descripcion,
             Activo      = e.Activo
@@ -223,13 +225,14 @@ public class UbicacionesController : ControllerBase
             var entidad = new Espacio
             {
                 PisoId      = solicitud.PisoId,
+                AreaId      = solicitud.AreaId,
                 Nombre      = solicitud.Nombre.Trim(),
                 Descripcion = solicitud.Descripcion?.Trim(),
                 Activo      = true,
                 CreadoEn    = DateTime.UtcNow
             };
             var creado = await _repo.AgregarEspacioAsync(entidad);
-            return StatusCode(201, new RespuestaEspacio { Id = creado.Id, PisoId = creado.PisoId, Nombre = creado.Nombre, Descripcion = creado.Descripcion, Activo = creado.Activo });
+            return StatusCode(201, new RespuestaEspacio { Id = creado.Id, PisoId = creado.PisoId, AreaId = creado.AreaId, Nombre = creado.Nombre, Descripcion = creado.Descripcion, Activo = creado.Activo });
         }
         catch (Exception ex) when (EsDuplicado(ex))
         {
@@ -246,9 +249,10 @@ public class UbicacionesController : ControllerBase
 
         entidad.Nombre      = solicitud.Nombre.Trim();
         entidad.Descripcion = solicitud.Descripcion?.Trim();
+        entidad.AreaId      = solicitud.AreaId;
         entidad.Activo      = solicitud.Activo;
         await _repo.ActualizarEspacioAsync(entidad);
-        return Ok(new RespuestaEspacio { Id = entidad.Id, PisoId = entidad.PisoId, Nombre = entidad.Nombre, Descripcion = entidad.Descripcion, Activo = entidad.Activo });
+        return Ok(new RespuestaEspacio { Id = entidad.Id, PisoId = entidad.PisoId, AreaId = entidad.AreaId, Nombre = entidad.Nombre, Descripcion = entidad.Descripcion, Activo = entidad.Activo });
     }
 
     [HttpDelete("espacios/{id:int}")]

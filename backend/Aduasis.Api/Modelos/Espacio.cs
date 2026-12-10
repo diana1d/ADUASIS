@@ -9,6 +9,7 @@ public class Espacio
 {
     public int Id { get; set; }
     public int PisoId { get; set; }
+    public int? AreaId { get; set; }
     public string Nombre { get; set; } = string.Empty;
     public string? Descripcion { get; set; }
     public bool Activo { get; set; } = true;
@@ -16,5 +17,6 @@ public class Espacio
 
     // Navegación
     public Piso Piso { get; set; } = null!;
+    public Area? Area { get; set; }
     public ICollection<Activo> Activos { get; set; } = [];
 }

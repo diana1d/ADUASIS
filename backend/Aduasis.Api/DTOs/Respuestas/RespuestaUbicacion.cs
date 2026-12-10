@@ -38,6 +38,8 @@ public class RespuestaEspacio
     public int Id { get; set; }
     public int PisoId { get; set; }
     public string NombrePiso { get; set; } = string.Empty;
+    public int? AreaId { get; set; }
+    public string? AreaNombre { get; set; }
     public string Nombre { get; set; } = string.Empty;
     public string? Descripcion { get; set; }
     public bool Activo { get; set; }

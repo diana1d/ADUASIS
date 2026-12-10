@@ -445,6 +445,9 @@ namespace Aduasis.Api.Datos.Migraciones
                         .HasDefaultValue(true)
                         .HasColumnName("activo");
 
+                    b.Property<int?>("AreaId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("CreadoEn")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
@@ -467,6 +470,8 @@ namespace Aduasis.Api.Datos.Migraciones
                         .HasColumnName("piso_id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AreaId");
 
                     b.HasIndex("PisoId", "Nombre")
                         .IsUnique()
@@ -1922,11 +1927,17 @@ namespace Aduasis.Api.Datos.Migraciones
 
             modelBuilder.Entity("Aduasis.Api.Modelos.Espacio", b =>
                 {
+                    b.HasOne("Aduasis.Api.Modelos.Area", "Area")
+                        .WithMany()
+                        .HasForeignKey("AreaId");
+
                     b.HasOne("Aduasis.Api.Modelos.Piso", "Piso")
                         .WithMany("Espacios")
                         .HasForeignKey("PisoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Area");
 
                     b.Navigation("Piso");
                 });

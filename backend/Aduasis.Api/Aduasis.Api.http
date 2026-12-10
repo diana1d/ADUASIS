@@ -1,6 +1,14 @@
-@Aduasis.Api_HostAddress = http://localhost:5249
+@Aduasis.Api_HostAddress = http://localhost:5020
 
-GET {{Aduasis.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Login
+POST {{Aduasis.Api_HostAddress}}/api/autenticacion/login
+Content-Type: application/json
 
-###
+{
+  "credencial": "admin",
+  "contrasena": "Admin@2024!Temporal"
+}
+
+### Listar activos
+GET {{Aduasis.Api_HostAddress}}/api/activos
+Authorization: Bearer <token>

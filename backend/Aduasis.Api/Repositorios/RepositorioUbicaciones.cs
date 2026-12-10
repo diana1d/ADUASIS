@@ -90,7 +90,10 @@ public class RepositorioUbicaciones : IRepositorioUbicaciones
     // ── Espacios ─────────────────────────────────────
     public async Task<IEnumerable<Espacio>> ObtenerEspaciosAsync(int? pisoId = null, bool soloActivos = true)
     {
-        var q = _contexto.Espacios.Include(e => e.Piso).ThenInclude(p => p.Edificio).AsNoTracking();
+        var q = _contexto.Espacios
+            .Include(e => e.Piso).ThenInclude(p => p.Edificio)
+            .Include(e => e.Area)
+            .AsNoTracking();
         if (soloActivos) q = q.Where(e => e.Activo);
         if (pisoId.HasValue) q = q.Where(e => e.PisoId == pisoId.Value);
         return await q.OrderBy(e => e.Nombre).ToListAsync();
