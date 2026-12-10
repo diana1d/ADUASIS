@@ -99,7 +99,7 @@ export default function PaginaDetalleActivo() {
         <div className="col-lg-7">
           {/* Identificación */}
           <div className="card border-0 shadow-sm mb-3">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">
                 <i className="bi bi-tag me-2 text-primary"></i>Identificación
               </h6>
@@ -116,7 +116,7 @@ export default function PaginaDetalleActivo() {
               {activo.especificaciones && (
                 <div className="mt-2">
                   <div className="small text-muted fw-semibold mb-1">Especificaciones</div>
-                  <div className="small bg-light rounded p-2">{activo.especificaciones}</div>
+                  <div className="small rounded p-2" style={{ background: "rgba(255,255,255,0.06)", color: "#e2e8f0" }}>{activo.especificaciones}</div>
                 </div>
               )}
             </div>
@@ -124,7 +124,7 @@ export default function PaginaDetalleActivo() {
 
           {/* Estado y ubicación */}
           <div className="card border-0 shadow-sm mb-3">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">
                 <i className="bi bi-geo-alt me-2 text-primary"></i>Estado y ubicación
               </h6>
@@ -148,7 +148,7 @@ export default function PaginaDetalleActivo() {
 
           {/* Asignación */}
           <div className="card border-0 shadow-sm mb-3">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">
                 <i className="bi bi-person me-2 text-primary"></i>Asignación
               </h6>
@@ -169,7 +169,7 @@ export default function PaginaDetalleActivo() {
               {activo.observaciones && (
                 <div className="mt-2">
                   <div className="small text-muted fw-semibold mb-1">Observaciones</div>
-                  <div className="small bg-light rounded p-2">{activo.observaciones}</div>
+                  <div className="small rounded p-2" style={{ background: "rgba(255,255,255,0.06)", color: "#e2e8f0" }}>{activo.observaciones}</div>
                 </div>
               )}
             </div>
@@ -179,7 +179,7 @@ export default function PaginaDetalleActivo() {
         {/* Columna derecha — Historial */}
         <div className="col-lg-5">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">
                 <i className="bi bi-clock-history me-2 text-primary"></i>
                 Historial ({historial.length})
@@ -295,3 +295,4 @@ function IconoEvento({ tipo, esNota }: { tipo: string; esNota: boolean }) {
   };
   return <i className={`bi ${iconos[tipo] ?? 'bi-circle text-muted'} mt-1`} style={{ fontSize: 13 }}></i>;
 }
+

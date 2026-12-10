@@ -190,7 +190,7 @@ export default function PaginaDetalleMantenimiento() {
 
       {/* Tabla de activos */}
       <div className="card border-0 shadow-sm mb-4">
-        <div className="card-header bg-white d-flex justify-content-between align-items-center">
+        <div className="card-header d-flex justify-content-between align-items-center">
           <h6 className="mb-0 fw-bold">Activos atendidos (R-472)</h6>
           <button className="btn btn-sm btn-primary"
             onClick={() => navigate(`/mantenimientos/${id}/agregar-activo`)}>
@@ -199,7 +199,7 @@ export default function PaginaDetalleMantenimiento() {
         </div>
         <div className="card-body p-0">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="">
               <tr>
                 <th style={{ width: '40px' }}>N°</th>
                 <th>Fecha</th>
@@ -220,13 +220,13 @@ export default function PaginaDetalleMantenimiento() {
                     <td className="text-center fw-bold">{d.numeroFila}</td>
                     <td className="small">{d.fecha}</td>
                     <td className="small">{d.tipoActivo}</td>
-                    <td><span className="badge bg-light text-dark border">{d.codigoActivo}</span></td>
+                    <td><span className="badge" style={{background:'rgba(59,130,246,0.15)',color:'#93c5fd'}}>{d.codigoActivo}</span></td>
                     <td className="small">{d.responsableActivo ?? '—'}</td>
                     <td className="small">{trabajosTexto(d)}</td>
                     <td>
                       <span className={`badge ${
                         d.estadoEquipo === 'Bueno' ? 'bg-success' :
-                        d.estadoEquipo === 'Regular' ? 'bg-warning text-dark' : 'bg-danger'
+                        d.estadoEquipo === 'Regular' ? 'bg-warning' : 'bg-danger'
                       }`}>{d.estadoEquipo}</span>
                     </td>
                     <td className="small">{d.precintoNumero ?? '—'}</td>
@@ -248,10 +248,10 @@ export default function PaginaDetalleMantenimiento() {
       </div>
 
       {/* Leyenda */}
-      <div className="card border-0 bg-light">
+      <div className="card border-0">
         <div className="card-body py-2">
           <small className="text-muted">
-            <strong>Trabajos:</strong> LG=Limpieza general · CP=Cambio de pasta · MC=Mantenimiento correctivo ·
+            <strong style={{color:'#94a3b8'}}>Trabajos:</strong> LG=Limpieza general · CP=Cambio de pasta · MC=Mantenimiento correctivo ·
             AS=Actualizacion/instalacion software · DS=Desinstalacion · ED=Espacio en disco
           </small>
         </div>
@@ -371,3 +371,4 @@ export default function PaginaDetalleMantenimiento() {
     </div>
   );
 }
+

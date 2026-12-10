@@ -151,7 +151,7 @@ function TablaSimple({ endpoint, campos, etiquetas, titulo }: PropsTablaSimple) 
         </div>
         <div className="card border-0 shadow-sm">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="">
               <tr>
                 <th>Nombre</th>
                 {campos.includes('descripcion') && <th>Descripción</th>}
@@ -200,7 +200,7 @@ function TablaSimple({ endpoint, campos, etiquetas, titulo }: PropsTablaSimple) 
       {(editando || modoNuevo) && (
         <div className="col-4">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">
                 {modoNuevo ? `Nuevo ${titulo}` : `Editar — ${editando?.nombre}`}
               </h6>
@@ -316,7 +316,7 @@ function TablaModelos() {
         {cargando ? <Cargando /> : (
           <div className="card border-0 shadow-sm">
             <table className="table table-hover align-middle mb-0">
-              <thead className="table-light">
+              <thead className="">
                 <tr><th>Modelo</th><th>Marca</th><th>Estado</th><th style={{ width: '80px' }}></th></tr>
               </thead>
               <tbody>
@@ -343,7 +343,7 @@ function TablaModelos() {
       {(editando || modoNuevo) && (
         <div className="col-4">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white border-bottom">
+            <div className="card-header  border-bottom">
               <h6 className="mb-0 fw-semibold">{modoNuevo ? 'Nuevo modelo' : `Editar — ${editando?.nombre}`}</h6>
             </div>
             <div className="card-body">
@@ -375,3 +375,4 @@ function TablaModelos() {
     </div>
   );
 }
+

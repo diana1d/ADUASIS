@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import './index.css';
 
 import RutaProtegida from './Componentes/comunes/RutaProtegida';
 import LayoutPrincipal from './Layouts/LayoutPrincipal';
@@ -21,6 +22,8 @@ import PaginaFormularioMantenimiento from './Paginas/PaginaFormularioMantenimien
 import PaginaAgregarActivoMantenimiento from './Paginas/PaginaAgregarActivoMantenimiento';
 import PaginaConfiguracion from './Paginas/PaginaConfiguracion';
 import PaginaVisualizacion3D from './Paginas/PaginaVisualizacion3D';
+import PaginaTickets from './Paginas/PaginaTickets';
+import PaginaReportes from './Paginas/PaginaReportes';
 
 /**
  * Componente raíz de la aplicación.
@@ -61,6 +64,8 @@ export default function App() {
           <Route path="/mantenimientos/:id/agregar-activo" element={<PaginaAgregarActivoMantenimiento />} />
           <Route path="/configuracion" element={<PaginaConfiguracion />} />
           <Route path="/visualizacion" element={<PaginaVisualizacion3D />} />
+          <Route path="/tickets" element={<PaginaTickets />} />
+          <Route path="/reportes" element={<PaginaReportes />} />
           {/* Ruta por defecto dentro del layout */}
           <Route path="/panel/*" element={<Navigate to="/panel" replace />} />
         </Route>

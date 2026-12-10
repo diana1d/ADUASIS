@@ -159,7 +159,7 @@ export default function PaginaEditarUsuario() {
 
       {/* Cambio de contraseña */}
       <div className="card border-0 shadow-sm">
-        <div className="card-header bg-white border-bottom">
+        <div className="card-header  border-bottom">
           <h6 className="mb-0 fw-semibold"><i className="bi bi-key me-2"></i>Cambiar contraseña</h6>
         </div>
         <div className="card-body p-4">
@@ -196,3 +196,4 @@ export default function PaginaEditarUsuario() {
     </div>
   );
 }
+

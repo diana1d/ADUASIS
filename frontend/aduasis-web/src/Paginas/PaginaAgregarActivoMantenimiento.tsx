@@ -95,7 +95,7 @@ export default function PaginaAgregarActivoMantenimiento() {
         {/* Columna izquierda: selección de activo */}
         <div className="col-md-5">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white">
+            <div className="card-header ">
               <h6 className="mb-0 fw-semibold">1. Seleccionar activo</h6>
             </div>
             <div className="card-body">
@@ -122,7 +122,7 @@ export default function PaginaAgregarActivoMantenimiento() {
         {/* Columna derecha: formulario del detalle */}
         <div className="col-md-7">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white">
+            <div className="card-header ">
               <h6 className="mb-0 fw-semibold">2. Datos del mantenimiento</h6>
             </div>
             <div className="card-body">
@@ -230,3 +230,4 @@ export default function PaginaAgregarActivoMantenimiento() {
     </div>
   );
 }
+

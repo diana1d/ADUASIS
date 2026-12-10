@@ -15,13 +15,13 @@ export default function PaginaUbicaciones() {
         <small className="text-muted">Gestión de la jerarquía física: Edificio → Piso → Área / Espacio</small>
       </div>
 
-      <div className="alert alert-light border d-flex align-items-center gap-2 py-2 mb-4" style={{ fontSize: '0.85rem' }}>
+      <div className="d-flex align-items-center gap-2 py-2 mb-4 px-3 rounded" style={{ fontSize: '0.85rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#cbd5e1' }}>
         <i className="bi bi-building text-primary"></i><span>Edificio</span>
-        <i className="bi bi-arrow-right text-muted"></i>
+        <i className="bi bi-arrow-right" style={{color:'#475569'}}></i>
         <i className="bi bi-layers text-primary"></i><span>Piso</span>
-        <i className="bi bi-arrow-right text-muted"></i>
+        <i className="bi bi-arrow-right" style={{color:'#475569'}}></i>
         <i className="bi bi-diagram-2 text-primary"></i><span>Área (organizacional)</span>
-        <span className="text-muted mx-1">|</span>
+        <span style={{color:'#475569'}} className="mx-1">|</span>
         <i className="bi bi-door-open text-primary"></i><span>Espacio (físico)</span>
       </div>
 
@@ -118,7 +118,7 @@ function TablaEdificios() {
         </div>
         <div className="card border-0 shadow-sm">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="">
               <tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
             </thead>
             <tbody>
@@ -142,7 +142,7 @@ function TablaEdificios() {
       {(editando || modoNuevo) && (
         <div className="col-4">
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white">
+            <div className="card-header">
               <h6 className="mb-0 fw-semibold">{modoNuevo ? 'Nuevo edificio' : `Editar — ${editando?.nombre}`}</h6>
             </div>
             <div className="card-body">
@@ -271,7 +271,7 @@ function TablaPisos() {
             </div>
             <div className="card border-0 shadow-sm">
               <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
+                <thead className="">
                   <tr><th>Nombre</th><th>Orden</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
                 </thead>
                 <tbody>
@@ -280,7 +280,7 @@ function TablaPisos() {
                     : [...items].sort((a, b) => a.orden - b.orden).map(p => (
                       <tr key={p.id} className={editando?.id === p.id ? 'table-primary' : ''}>
                         <td className="fw-semibold">{p.nombre}</td>
-                        <td><span className="badge bg-light text-dark border">{p.orden}</span></td>
+                        <td><span className="badge  border">{p.orden}</span></td>
                         <td><span className={`badge ${p.activo ? 'bg-success' : 'bg-secondary'}`}>{p.activo ? 'Activo' : 'Inactivo'}</span></td>
                         <td className="d-flex gap-1">
                           <button className="btn btn-sm btn-outline-primary" onClick={() => abrirEditar(p)} title="Editar"><i className="bi bi-pencil"></i></button>
@@ -295,7 +295,7 @@ function TablaPisos() {
           {(editando || modoNuevo) && (
             <div className="col-4">
               <div className="card border-0 shadow-sm">
-                <div className="card-header bg-white">
+                <div className="card-header">
                   <h6 className="mb-0 fw-semibold">{modoNuevo ? 'Nuevo piso' : `Editar — ${editando?.nombre}`}</h6>
                 </div>
                 <div className="card-body">
@@ -424,7 +424,7 @@ function TablaAreas() {
             </div>
             <div className="card border-0 shadow-sm">
               <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
+                <thead className="">
                   <tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
                 </thead>
                 <tbody>
@@ -448,7 +448,7 @@ function TablaAreas() {
           {(editando || modoNuevo) && (
             <div className="col-4">
               <div className="card border-0 shadow-sm">
-                <div className="card-header bg-white">
+                <div className="card-header">
                   <h6 className="mb-0 fw-semibold">{modoNuevo ? 'Nueva área' : `Editar — ${editando?.nombre}`}</h6>
                 </div>
                 <div className="card-body">
@@ -576,7 +576,7 @@ function TablaEspacios() {
             </div>
             <div className="card border-0 shadow-sm">
               <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
+                <thead className="">
                   <tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th style={{ width: '100px' }}></th></tr>
                 </thead>
                 <tbody>
@@ -600,7 +600,7 @@ function TablaEspacios() {
           {(editando || modoNuevo) && (
             <div className="col-4">
               <div className="card border-0 shadow-sm">
-                <div className="card-header bg-white">
+                <div className="card-header">
                   <h6 className="mb-0 fw-semibold">{modoNuevo ? 'Nuevo espacio' : `Editar — ${editando?.nombre}`}</h6>
                 </div>
                 <div className="card-body">
@@ -630,3 +630,4 @@ function TablaEspacios() {
     </div>
   );
 }
+

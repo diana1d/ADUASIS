@@ -53,7 +53,7 @@ export default function PaginaUsuarios() {
       <div className="card border-0 shadow-sm">
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="">
               <tr>
                 <th>Nombre</th>
                 <th>Usuario</th>
@@ -134,3 +134,4 @@ export default function PaginaUsuarios() {
     </div>
   );
 }
+

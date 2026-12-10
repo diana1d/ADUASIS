@@ -124,7 +124,7 @@ function SeccionParametros({ grupo }: { grupo: string }) {
 
   return (
     <div className="card border-0 shadow-sm" style={{ maxWidth: '700px' }}>
-      <div className="card-header bg-white">
+      <div className="card-header ">
         <h6 className="mb-0 fw-semibold">Parámetros — {grupo}</h6>
       </div>
       <div className="card-body">
@@ -221,7 +221,7 @@ function SeccionPermisos() {
         const esAdmin     = rol === 'Administrador';
         return (
           <div key={rol} className="card border-0 shadow-sm mb-4">
-            <div className="card-header bg-white d-flex align-items-center gap-2">
+            <div className="card-header  d-flex align-items-center gap-2">
               <span className={`badge ${esAdmin ? 'bg-danger' : rol === 'Pasante' ? 'bg-primary' : 'bg-secondary'}`}>
                 {rol}
               </span>
@@ -229,7 +229,7 @@ function SeccionPermisos() {
             </div>
             <div className="card-body p-0">
               <table className="table table-sm align-middle mb-0">
-                <thead className="table-light">
+                <thead className="">
                   <tr>
                     <th>Módulo</th>
                     <th className="text-center" style={{ width: '80px' }}>Ver</th>
@@ -312,12 +312,12 @@ function SeccionModulos() {
 
   return (
     <div className="card border-0 shadow-sm" style={{ maxWidth: '600px' }}>
-      <div className="card-header bg-white">
+      <div className="card-header ">
         <h6 className="mb-0 fw-semibold">Módulos del sistema</h6>
       </div>
       <div className="card-body p-0">
         <table className="table table-hover align-middle mb-0">
-          <thead className="table-light">
+          <thead className="">
             <tr>
               <th>Módulo</th>
               <th>Ruta</th>
@@ -398,7 +398,7 @@ function SeccionContrasena() {
 
   return (
     <div className="card border-0 shadow-sm" style={{ maxWidth: '450px' }}>
-      <div className="card-header bg-white">
+      <div className="card-header ">
         <h6 className="mb-0 fw-semibold">Cambiar mi contraseña</h6>
       </div>
       <div className="card-body">
@@ -432,3 +432,4 @@ function SeccionContrasena() {
     </div>
   );
 }
+

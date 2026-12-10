@@ -131,7 +131,7 @@ export default function PaginaActivos() {
             ) : (
               <div className="table-responsive">
                 <table className="table table-hover align-middle mb-0">
-                  <thead className="table-light">
+                  <thead className="">
                     <tr>
                       <th>Código</th>
                       <th>Nombre descriptivo</th>
@@ -193,7 +193,7 @@ export default function PaginaActivos() {
             )}
           </div>
           {filtrados.length > 0 && (
-            <div className="card-footer bg-white text-muted small">
+            <div className="card-footer  text-muted small">
               Mostrando {filtrados.length} de {activos.length} activos
             </div>
           )}
@@ -213,3 +213,4 @@ function EstadoBadge({ estado }: { estado: string }) {
   };
   return <span className={`badge bg-${colores[estado] ?? 'secondary'}`}>{estado}</span>;
 }
+

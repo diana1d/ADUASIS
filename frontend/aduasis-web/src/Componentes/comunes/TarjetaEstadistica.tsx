@@ -3,27 +3,35 @@ interface PropsTarjetaEstadistica {
   valor: number | string;
   icono: string;
   colorIcono?: string;
+  acento?: string;
 }
 
-/**
- * Tarjeta de estadística para el dashboard.
- * Muestra un número destacado con un ícono y título.
- */
 export default function TarjetaEstadistica({
-  titulo,
-  valor,
-  icono,
-  colorIcono = 'text-primary',
+  titulo, valor, icono, acento = '#3b82f6',
 }: PropsTarjetaEstadistica) {
   return (
-    <div className="card h-100 shadow-sm border-0">
-      <div className="card-body d-flex align-items-center gap-3">
-        <div className={`fs-1 ${colorIcono}`}>
-          <i className={`bi ${icono}`}></i>
+    <div style={{
+      background: '#1e293b',
+      borderRadius: 12,
+      border: '1px solid rgba(255,255,255,0.07)',
+      borderTop: `3px solid ${acento}`,
+      padding: '20px',
+      height: '100%',
+      boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div style={{
+          background: `${acento}20`,
+          borderRadius: 10, width: 50, height: 50, flexShrink: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          <i className={`bi ${icono}`} style={{ fontSize: 22, color: acento }} />
         </div>
         <div>
-          <div className="fs-2 fw-bold">{valor}</div>
-          <div className="text-muted small">{titulo}</div>
+          <div style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1, color: '#f1f5f9' }}>
+            {valor}
+          </div>
+          <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: 3 }}>{titulo}</div>
         </div>
       </div>
     </div>

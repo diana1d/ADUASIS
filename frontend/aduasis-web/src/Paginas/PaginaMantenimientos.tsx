@@ -72,7 +72,7 @@ export default function PaginaMantenimientos() {
       {cargando ? <Cargando /> : (
         <div className="card border-0 shadow-sm">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="">
               <tr>
                 <th style={{ width: '60px' }}>N°</th>
                 <th>Trimestre / Año</th>
@@ -122,3 +122,4 @@ export default function PaginaMantenimientos() {
     </div>
   );
 }
+
