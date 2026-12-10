@@ -20,6 +20,7 @@ import PaginaDetalleMantenimiento from './Paginas/PaginaDetalleMantenimiento';
 import PaginaFormularioMantenimiento from './Paginas/PaginaFormularioMantenimiento';
 import PaginaAgregarActivoMantenimiento from './Paginas/PaginaAgregarActivoMantenimiento';
 import PaginaConfiguracion from './Paginas/PaginaConfiguracion';
+import PaginaVisualizacion3D from './Paginas/PaginaVisualizacion3D';
 
 /**
  * Componente raíz de la aplicación.
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/mantenimientos/:id/editar" element={<PaginaFormularioMantenimiento />} />
           <Route path="/mantenimientos/:id/agregar-activo" element={<PaginaAgregarActivoMantenimiento />} />
           <Route path="/configuracion" element={<PaginaConfiguracion />} />
+          <Route path="/visualizacion" element={<PaginaVisualizacion3D />} />
           {/* Ruta por defecto dentro del layout */}
           <Route path="/panel/*" element={<Navigate to="/panel" replace />} />
         </Route>
